@@ -1,0 +1,38 @@
+# Private planning documents - never commit
+.spec/
+CONTRACT.md
+
+# Environments, caches, and local secrets
+.venv/
+.venv-graph/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.pyrefly/
+.hypothesis/
+*.egg-info/
+dist/
+build/
+
+# Model weights, raw activations, caches, and Inspect binary logs
+.probescope_cache/
+.cache/
+*.eval
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.pickle
+*.pkl
+*.db
+*.sqlite
+*.sqlite3
+results/*/raw_activations/
+results/*/unsafe_completions*
+logs/
+tmp/
