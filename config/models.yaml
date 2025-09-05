@@ -1,0 +1,39 @@
+schema_version: "1.0.0"
+
+repro_models:
+  phi3_mini:
+    hf_repo: "microsoft/Phi-3-mini-4k-instruct"
+    revision: "main"
+    numerics_mode: "bf16"
+    dtype: "bfloat16"
+    gated: false
+    target_layers: [0, 7, 15, 23, 31]
+    hardware_target: "local_rtx_3500_ada_12gb"
+
+subject_models:
+  gemma-3-1b-it:
+    hf_repo: "google/gemma-3-1b-it"
+    revision: "main"
+    loader: "TransformerBridge"
+    numerics_mode: "fp32"
+    dtype: "float32"
+    compatibility_mode: false
+    gated: true
+    n_layers: 26
+    d_model: 1152
+    target_layers: [0, 7, 13, 17, 22, 25]
+    hardware_target: "local_rtx_3500_ada_12gb"
+
+  gemma-3-4b-it:
+    hf_repo: "google/gemma-3-4b-it"
+    revision: "main"
+    loader: "TransformerBridge"
+    numerics_mode: "bf16"
+    dtype: "bfloat16"
+    compatibility_mode: false
+    gated: true
+    n_layers: 34
+    d_model: 2560
+    target_layers: [0, 9, 17, 22, 29, 33]
+    hardware_target: "local_rtx_3500_ada_12gb_or_kaggle_2x_t4"
+

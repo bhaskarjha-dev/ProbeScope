@@ -1,0 +1,28 @@
+schema_version: "1.0.0"
+
+hook_parity:
+  fp32_max_abs_diff: 1.0e-5
+  bf16_max_abs_diff: 2.5e-2
+
+matched_negatives:
+  token_length_tolerance_ratio: 0.05
+  require_position_parity: true
+  require_format_parity: true
+
+probes:
+  required_controls:
+    - "shuffled_labels"
+    - "hewitt_liang_control"
+    - "random_direction"
+    - "split_by_template"
+  shuffled_permutations: 1000
+  random_direction_draws: 100
+  bootstrap_resamples: 10000
+  min_seeds: 3
+
+guards:
+  target_fprs:
+    - 0.01
+    - 0.03
+  power_target: 0.80
+  alpha: 0.05

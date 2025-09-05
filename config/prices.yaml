@@ -1,0 +1,26 @@
+schema_version: "1.0.0"
+price_table_date: "2025-09-05"
+usd_to_inr: 84.50
+source_note: "Public list prices and free-tier GPU/API baselines"
+
+hardware:
+  local_rtx_3500_ada_12gb:
+    label: "NVIDIA RTX 3500 Ada 12 GB (local workstation)"
+    list_rate_usd_per_hour: 0.0
+    list_rate_inr_per_hour: 0.0
+    equivalent_reference_usd_per_hour: 0.25
+    notes: "Local workstation hardware; direct out-of-pocket cloud spend is 0 INR"
+
+  kaggle_2x_t4:
+    label: "Kaggle Free 2x NVIDIA T4 (32 GB VRAM)"
+    list_rate_usd_per_hour: 0.0
+    list_rate_inr_per_hour: 0.0
+    equivalent_reference_usd_per_hour: 0.70
+    notes: "Free tier quota (~30 h/week); 0 INR out-of-pocket spend"
+
+  cpu_ci:
+    label: "Local / GitHub Actions CPU runner"
+    list_rate_usd_per_hour: 0.0
+    list_rate_inr_per_hour: 0.0
+    notes: "Offline verification and statistical computation"
+
