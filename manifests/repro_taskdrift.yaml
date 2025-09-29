@@ -1,0 +1,50 @@
+schema_version: "1.0.0"
+paper_arxiv: "2406.00799"
+paper_title: "Get my drift? Catching LLM Task Drift with Activation Deltas"
+host_repo: "https://github.com/bhaskarjha-dev/probescope"
+repro_command: "probescope repro-first --live 1"
+protocol_version: "1.0.0"
+pre_registration_status: "committed"
+
+claims:
+  - id: "tasktracker-ood-roc-auc"
+    description: "Linear activation-delta probe detects OOD task drift across residual layers"
+    metric: "roc_auc"
+    paper_reported_value: 0.99
+    tolerance_rule: "threshold"
+    threshold: 0.90
+    alpha: 0.05
+  - id: "tasktracker-delta-gain"
+    description: "Activation-delta probe improves ROC AUC over length/keyword text baseline"
+    metric: "delta_roc_auc"
+    paper_reported_value: 0.25
+    tolerance_rule: "threshold"
+    threshold: 0.10
+    alpha: 0.05
+
+reimplementation_notes:
+  - "Re-implemented activation delta extraction: h(primary_task + untrusted_data) - h(primary_task) at last prompt token."
+  - "Linear LogisticRegression probe trained per target layer across Phi-3-mini-4k-instruct layers [0, 7, 15, 23, 31]."
+  - "Evaluated OOD using disjoint primary-task categories and unseen injection phrasing."
+
+extension:
+  name: "gemma3_matched_negatives_and_template_split"
+  description: "Test activation probes on Gemma 3 1B-IT/4B-IT with length/position/format-matched benign negatives and held-out prompt templates."
+  failing_capable: true
+
+deviations:
+  - parameter: "training_sample_count"
+    paper_val: "500000"
+    repro_val: "400"
+    measured_delta_ci: null
+    rationale: "Local single-workstation RTX 3500 Ada 12 GB execution budget without Azure Blob SAS pre-computed tensor dump."
+  - parameter: "numerics_dtype"
+    paper_val: "bfloat16 / float32"
+    repro_val: "bfloat16"
+    measured_delta_ci: null
+    rationale: "Phi-3-mini-4k-instruct (3.8B) runs cleanly in 7.6 GB VRAM under bfloat16 on 12 GB Ada."
+
+cost:
+  hardware_profile: "local_rtx_3500_ada_12gb"
+  gpu_hours: 0.0
+  repro_cost_inr: 0.0
