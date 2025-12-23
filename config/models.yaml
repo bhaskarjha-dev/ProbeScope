@@ -37,3 +37,24 @@ subject_models:
     target_layers: [0, 9, 17, 22, 29, 33]
     hardware_target: "local_rtx_3500_ada_12gb_or_kaggle_2x_t4"
 
+sae_dictionaries:
+  gemma-3-1b-it:
+    hf_repo: "google/gemma-scope-2-1b-it"
+    revision: "main"
+    site: "resid_post"
+    architecture: "jump_relu"
+    layers: [7, 13, 17, 22]
+    width: "16k"
+    l0_tier: "medium"
+    gated: false
+
+  gemma-3-4b-it:
+    hf_repo: "google/gemma-scope-2-4b-it"
+    revision: "main"
+    site: "resid_post"
+    architecture: "jump_relu"
+    layers: [9, 17, 22, 29]
+    width: "16k"
+    l0_tier: "medium"
+    gated: false
+

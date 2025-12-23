@@ -42,10 +42,22 @@ class ReproModelSpec(BaseModel):
     hardware_target: str
 
 
+class SAEDictionarySpec(BaseModel):
+    hf_repo: str
+    revision: str = "main"
+    site: str = "resid_post"
+    architecture: str = "jump_relu"
+    layers: list[int]
+    width: str = "16k"
+    l0_tier: str = "medium"
+    gated: bool = False
+
+
 class ModelsConfig(BaseModel):
     schema_version: str = "1.0.0"
     repro_models: dict[str, ReproModelSpec]
     subject_models: dict[str, SubjectModelSpec]
+    sae_dictionaries: dict[str, SAEDictionarySpec]
 
 
 
