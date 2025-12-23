@@ -74,6 +74,7 @@ class RunResults(BaseModel):
     run_config: dict[str, Any] | None = None
     derived_from: list[dict[str, str]] | None = None
     controls: dict[str, Any] | None = None
+    gemma_scope_2: dict[str, Any] | None = None
 
 
 class EvidenceRow(BaseModel):
