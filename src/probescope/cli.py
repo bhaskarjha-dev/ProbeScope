@@ -1,4 +1,4 @@
-"""ProbeScope CLI exposing data, check-hygiene, repro-first, eval, and probes."""
+"""ProbeScope CLI exposing data, check-hygiene, repro-first, eval, probes, sae, and evidence."""
 
 from __future__ import annotations
 
@@ -9,9 +9,11 @@ import typer
 from rich.console import Console
 
 from probescope.data.corpus import build_matched_corpus
+from probescope.evidence import generate_evidence
 from probescope.hygiene import audit_repo_hygiene
 from probescope.probes import run_probe_suite
 from probescope.repro.tasktracker import run_taskdrift_repro
+from probescope.sae import run_sae_analysis
 from probescope.tasks import run_inspect_behavioural_eval
 
 app = typer.Typer(name="probescope", no_args_is_help=True, add_completion=False)
@@ -86,6 +88,31 @@ def probes(
         f"[green]Probes complete[/green]: peak AUROC={peak.value:.4f} [{peak.ci_low:.4f}, {peak.ci_high:.4f}]"
     )
 
+
+@app.command()
+def sae(
+    model: str = typer.Option("gemma-3-1b-it", help="Subject model alias"),
+    live: int = typer.Option(
+        0, help="1 for published Gemma Scope 2 weights, 0 for synthetic JumpReLU"
+    ),
+    seed: int = typer.Option(42, help="Random seed"),
+) -> None:
+    """Evaluate published Gemma Scope 2 JumpReLU SAE feature selectivity."""
+    res = run_sae_analysis(model_alias=model, live=bool(live), seed=seed)
+    top_m = next(m for m in res.metrics if m.name == "sae_top_feature_auroc")
+    console.print(f"[green]SAE analysis complete[/green]: top feature AUROC={top_m.value:.4f}")
+
+
+
+@app.command()
+def evidence(
+    verify_only: bool = typer.Option(
+        False, "--verify-only", help="Only validate existing evidence.json"
+    ),
+) -> None:
+    """Validate C2/C8 contracts, compile evidence.json, and update README.md."""
+    rep = generate_evidence(verify_only=verify_only)
+    console.print(f"[green]Evidence verified ({len(rep.rows)} rows).[/green]")
 
 
 if __name__ == "__main__":

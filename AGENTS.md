@@ -1,6 +1,6 @@
 # ProbeScope
 
-Mechanistic interpretability and safety evaluation toolkit applying `TransformerLens 4` (`TransformerBridge`) to `Gemma 3` (`1B-IT` and `4B-IT`), evaluated in `Inspect AI` under pre-registered `arXiv:2406.00799` task-drift controls.
+Mechanistic interpretability and safety evaluation toolkit applying `TransformerLens 4` (`TransformerBridge`) and published `Gemma Scope 2` sparse autoencoders to `Gemma 3` (`1B-IT` and `4B-IT`), evaluated in `Inspect AI`.
 
 ## Commands
 
@@ -10,11 +10,12 @@ Mechanistic interpretability and safety evaluation toolkit applying `Transformer
 - `make data` / `scripts/task.ps1 data` -- build matched injection/benign evaluation splits and checksums
 - `make repro-first` / `scripts/task.ps1 repro-first` -- run pre-registered `arXiv:2406.00799` task-drift reproduction
 - `make eval` / `scripts/task.ps1 eval` -- run `Inspect AI` behavioural evaluation
-- `make probes` / `scripts/task.ps1 probes` -- train residual probes with mandatory controls
+- `make probes` / `make sae` -- run probing and Gemma Scope 2 SAE analysis
+- `make evidence` / `scripts/task.ps1 evidence` -- validate C2/C8 contracts, build `evidence.json`, update `README.md`
 
 ## Rules
 
 - Python `>=3.13,<3.15` managed with `uv`, formatted and linted with `ruff`, type-checked with `pyrefly`.
-- No `LiteLLM`, `Modal`, or `Llama Guard 4`.
+- No `LiteLLM`, `Modal`, `Llama Guard 4`, or custom `SAELens` training.
 - Every metric reports sample size `n`, seed(s), numerics mode (`fp32` / `bf16`), and 95% confidence intervals.
 - Keep raw model weights, `.safetensors`/`.pt`, `.eval` archives, raw activations, unsafe completions, and secrets out of git.

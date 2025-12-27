@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "probescope"
 version = "0.1.0"
-description = "Mechanistic interpretability and safety evaluation toolkit on Gemma 3 via TransformerBridge and Inspect AI."
+description = "Mechanistic interpretability and safety evaluation toolkit on Gemma 3 via TransformerBridge and published Gemma Scope 2 SAEs."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.13,<3.15"
