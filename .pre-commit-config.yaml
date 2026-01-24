@@ -1,0 +1,33 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --no-sync ruff check src tests scripts
+        language: system
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format --check
+        entry: uv run --no-sync ruff format --check src tests scripts
+        language: system
+        pass_filenames: false
+      - id: pyrefly
+        name: pyrefly check
+        entry: uv run --no-sync pyrefly check
+        language: system
+        pass_filenames: false
+      - id: hygiene
+        name: probescope check-hygiene
+        entry: uv run --no-sync probescope check-hygiene
+        language: system
+        pass_filenames: false
+      - id: zizmor
+        name: zizmor .github
+        entry: uv run --no-sync zizmor .github
+        language: system
+        pass_filenames: false
+      - id: gitleaks
+        name: gitleaks detect
+        entry: gitleaks detect --no-git
+        language: system
+        pass_filenames: false

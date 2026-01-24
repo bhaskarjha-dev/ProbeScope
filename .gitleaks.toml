@@ -1,0 +1,13 @@
+title = "ProbeScope Gitleaks Configuration"
+
+[allowlist]
+description = "Exclude local virtual environments, package caches, and private spec directory"
+paths = [
+  '''^\.venv/''',
+  '''^\.venv-graph/''',
+  '''^\.probescope_cache/''',
+  '''^\.pytest_cache/''',
+  '''^\.ruff_cache/''',
+  '''^\.pyrefly/''',
+  '''^\.spec/''',
+]
