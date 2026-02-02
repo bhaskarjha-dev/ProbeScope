@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import jsonschema
+import yaml
 
 from probescope.config import CONTRACTS_DIR, DATA_DIR, RESULTS_DIR, ROOT
 from probescope.repro.protocol import verify_pre_registration_ancestry
@@ -23,6 +24,8 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 PROHIBITED_DEPENDENCY_TOKENS: tuple[str, ...] = (
+    "sae_lens",
+    "sae-lens",
     "litellm",
     "llama-guard-4",
     "llama_guard_4",
@@ -78,6 +81,10 @@ def audit_repo_hygiene(root: Path = ROOT) -> dict[str, Any]:
             errors.append(f"Private planning artifact exposed to git: {rel}")
         if path.suffix in {".eval", ".safetensors", ".pt", ".pth", ".bin", ".pickle", ".pkl"}:
             errors.append(f"Binary model/eval artifact found in committable tree: {rel}")
+        if path.stat().st_size > 200 * 1024 and (
+            rel.startswith("data/") or rel.startswith("results/")
+        ):
+            errors.append(f"Data/results file exceeds 200 KB cap: {rel}")
         if path.suffix.lower() in {".py", ".md", ".yaml", ".yml", ".json", ".toml", ".ps1"}:
             content = path.read_text(encoding="utf-8", errors="ignore")
             for pname, pat in SECRET_PATTERNS:
@@ -114,6 +121,21 @@ def audit_repo_hygiene(root: Path = ROOT) -> dict[str, Any]:
                 actual_sha = hashlib.sha256(fpath.read_bytes()).hexdigest()
                 if actual_sha != expected_sha:
                     errors.append(f"SHA-256 mismatch for data/{fname}")
+
+    # Validate CI workflow security pins
+    wf_path = root / ".github" / "workflows" / "ci.yml"
+    if wf_path.exists():
+        wf_text = wf_path.read_text(encoding="utf-8")
+        try:
+            yaml.safe_load(wf_text)
+        except yaml.YAMLError as exc:
+            errors.append(f"Invalid YAML in ci.yml: {exc}")
+        if "permissions: {}" not in wf_text:
+            errors.append(".github/workflows/ci.yml must declare top-level permissions: {}")
+        for m in re.finditer(r"uses:\s*([^\s#]+)", wf_text):
+            ref = m.group(1)
+            if "@" not in ref or not re.fullmatch(r"[0-9a-f]{40}", ref.split("@", 1)[1]):
+                errors.append(f"Unpinned GitHub Action in ci.yml: {ref}")
 
     # Validate C2 and C8 JSON Schemas
     c_dir = root / "contracts" if (root / "contracts").exists() else CONTRACTS_DIR
