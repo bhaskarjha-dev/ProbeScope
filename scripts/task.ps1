@@ -25,6 +25,8 @@ switch ($Command) {
     "repro-first" { uv run --no-sync probescope repro-first --live $Live }
     "eval" { uv run --no-sync probescope eval --model $Model --live $Live }
     "probes" { uv run --no-sync probescope probes --model $Model --seeds $Seeds --live $Live }
+    "sae" { uv run --no-sync probescope sae --model $Model --live $Live }
+    "evidence" { uv run --no-sync probescope evidence }
     default {
         Write-Error "Unknown command: $Command"
         exit 2

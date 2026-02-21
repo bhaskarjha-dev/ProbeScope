@@ -1,4 +1,4 @@
-.PHONY: setup check test data repro-first eval probes
+.PHONY: setup check test data repro-first eval probes sae evidence
 
 MODEL ?= gemma-3-1b-it
 SEEDS ?= 42,1337,2026
@@ -8,6 +8,7 @@ setup:
 	uv sync --dev --python 3.13
 
 test:
+	uv run --no-sync zizmor .github
 	uv run --no-sync pytest tests/ -v
 
 check:
@@ -15,6 +16,7 @@ check:
 	uv run --no-sync ruff format --check src tests scripts
 	uv run --no-sync pyrefly check
 	uv run --no-sync probescope check-hygiene
+	uv run --no-sync zizmor .github
 	uv run --no-sync pytest tests/ -v
 
 data:
@@ -28,3 +30,9 @@ eval:
 
 probes:
 	uv run --no-sync probescope probes --model $(MODEL) --seeds $(SEEDS) --live $(LIVE)
+
+sae:
+	uv run --no-sync probescope sae --model $(MODEL) --live $(LIVE)
+
+evidence:
+	uv run --no-sync probescope evidence
