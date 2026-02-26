@@ -75,6 +75,9 @@ class RunResults(BaseModel):
     derived_from: list[dict[str, str]] | None = None
     controls: dict[str, Any] | None = None
     gemma_scope_2: dict[str, Any] | None = None
+    circuit_tracer: dict[str, Any] | None = None
+    intervention_and_benign_delta: dict[str, Any] | None = None
+    fpr_1pct_3pct_comparison: dict[str, Any] | None = None
 
 
 class EvidenceRow(BaseModel):
