@@ -58,3 +58,20 @@ sae_dictionaries:
     l0_tier: "medium"
     gated: false
 
+transcoders:
+  gemma-3-1b-it:
+    hf_repo: "mwhanna/gemma-scope-2-1b-it"
+    subfolder: "transcoder_all/width_16k_l0_big"
+    revision: "main"
+    backend: "nnsight"
+    circuit_tracer_version: "0.5.5"
+    gated: false
+
+  gemma-3-4b-it:
+    hf_repo: "mwhanna/gemma-scope-2-4b-it"
+    subfolder: "transcoder_all/width_16k_l0_big"
+    revision: "main"
+    backend: "nnsight"
+    circuit_tracer_version: "0.5.5"
+    gated: false
+

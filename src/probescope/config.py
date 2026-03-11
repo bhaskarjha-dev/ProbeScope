@@ -53,12 +53,21 @@ class SAEDictionarySpec(BaseModel):
     gated: bool = False
 
 
+class TranscoderSpec(BaseModel):
+    hf_repo: str
+    subfolder: str
+    revision: str = "main"
+    backend: str = "nnsight"
+    circuit_tracer_version: str = "0.5.5"
+    gated: bool = False
+
+
 class ModelsConfig(BaseModel):
     schema_version: str = "1.0.0"
     repro_models: dict[str, ReproModelSpec]
     subject_models: dict[str, SubjectModelSpec]
     sae_dictionaries: dict[str, SAEDictionarySpec]
-
+    transcoders: dict[str, TranscoderSpec]
 
 
 class HardwareRate(BaseModel):
