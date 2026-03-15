@@ -1,4 +1,4 @@
-"""Tests for published Gemma Scope 2 JumpReLU SAE loader and selectivity scorer."""
+"""Tests for published Gemma Scope 2 JumpReLU SAE loader/analyzer and circuit-tracer graph."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import torch
 
 from probescope.data.corpus import build_matched_corpus
 from probescope.data.fixtures import generate_planted_activations
+from probescope.graph import run_attribution_graph
 from probescope.sae import analyze_sae_features, build_synthetic_sae, run_sae_analysis
 
 
@@ -34,3 +35,7 @@ def test_offline_sae_and_attribution_graph_outputs(tmp_path: Path) -> None:
     assert sae_res.gemma_scope_2 is not None
     assert sae_res.gemma_scope_2["custom_saelens_training"] is False
 
+    graph_res = run_attribution_graph(live=False, out_dir=tmp_path / "att")
+    assert (tmp_path / "att" / "graph.json").exists()
+    assert graph_res.circuit_tracer is not None
+    assert len(graph_res.circuit_tracer["limits"]) >= 2
