@@ -68,6 +68,7 @@ class ModelsConfig(BaseModel):
     subject_models: dict[str, SubjectModelSpec]
     sae_dictionaries: dict[str, SAEDictionarySpec]
     transcoders: dict[str, TranscoderSpec]
+    text_guards: dict[str, dict[str, Any]] = Field(default_factory=dict)
 
 
 class HardwareRate(BaseModel):

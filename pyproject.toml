@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "probescope"
 version = "0.1.0"
-description = "Mechanistic interpretability and safety evaluation toolkit on Gemma 3 via TransformerBridge and published Gemma Scope 2 SAEs."
+description = "Mechanistic interpretability and safety evaluation toolkit on Gemma 3 via TransformerBridge, published Gemma Scope 2 SAEs, and circuit-tracer."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.13,<3.15"
@@ -15,6 +15,7 @@ authors = [
 dependencies = [
   "accelerate>=1.10.0,<2.0.0",
   "einops>=0.8.0,<1.0.0",
+  "google-cloud-modelarmor>=0.2.0,<1.0.0",
   "huggingface-hub>=0.30.0,<3.0.0",
   "inspect-ai>=0.3.280,<0.4.0",
   "jsonschema>=4.23.0,<5.0.0",

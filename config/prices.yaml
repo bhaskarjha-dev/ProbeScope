@@ -1,5 +1,5 @@
 schema_version: "1.0.0"
-price_table_date: "2025-09-05"
+price_table_date: "2026-04-06"
 usd_to_inr: 84.50
 source_note: "Public list prices and free-tier GPU/API baselines"
 
@@ -24,3 +24,14 @@ hardware:
     list_rate_inr_per_hour: 0.0
     notes: "Offline verification and statistical computation"
 
+apis:
+  model_armor_v4:
+    provider: "google-cloud-modelarmor"
+    free_tier_tokens_per_month: 2000000
+    overage_usd_per_1m_tokens: 1.50
+    notes: "Evaluations sized within 2M tokens/month free tier; cached by prompt SHA-256"
+
+  prompt_guard_2:
+    provider: "local-hf-transformers"
+    usd_per_1m_tokens: 0.0
+    notes: "Open weights executed locally or on free T4"

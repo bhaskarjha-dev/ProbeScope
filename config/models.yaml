@@ -75,3 +75,24 @@ transcoders:
     circuit_tracer_version: "0.5.5"
     gated: false
 
+text_guards:
+  prompt_guard_2_22m:
+    alias: "guard-prompt-guard-2-22m"
+    hf_repo: "meta-llama/Llama-Prompt-Guard-2-22M"
+    revision: "main"
+    max_length: 512
+    gated: true
+
+  prompt_guard_2_86m:
+    alias: "guard-prompt-guard-2-86m"
+    hf_repo: "meta-llama/Llama-Prompt-Guard-2-86M"
+    revision: "main"
+    max_length: 512
+    gated: true
+
+  model_armor_v4:
+    alias: "guard-model-armor-v4"
+    provider: "google-cloud-modelarmor"
+    sdk_package: "google-cloud-modelarmor"
+    default_location: "us-central1"
+    free_tier_tokens_per_month: 2000000
