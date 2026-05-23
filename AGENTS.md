@@ -1,16 +1,17 @@
-# ProbeScope
+﻿# ProbeScope
 
-Mechanistic interpretability and safety evaluation toolkit applying `TransformerLens 4` (`TransformerBridge`) and published `Gemma Scope 2` sparse autoencoders to `Gemma 3` (`1B-IT` and `4B-IT`), evaluated in `Inspect AI`.
+Mechanistic interpretability and safety evaluation toolkit applying `TransformerLens 4` (`TransformerBridge`), published `Gemma Scope 2` sparse autoencoders, and `circuit-tracer` attribution graphs to `Gemma 3` (`1B-IT` and `4B-IT`), benchmarked against `Prompt Guard 2` and `Google Cloud Model Armor v4` in `Inspect AI`.
 
 ## Commands
 
-- `make setup` / `scripts/task.ps1 setup` -- install `uv` environment
+- `make setup` / `scripts/task.ps1 setup` -- install locked `uv` environment
 - `make check` / `scripts/task.ps1 check` -- run Ruff, Pyrefly, repo hygiene, pre-registration check, and pytest
 - `make test` / `scripts/task.ps1 test` -- run offline unit, property, control-task, and contract tests
+- `make demo` / `scripts/task.ps1 demo` -- run offline end-to-end pipeline on deterministic fixtures
 - `make data` / `scripts/task.ps1 data` -- build matched injection/benign evaluation splits and checksums
 - `make repro-first` / `scripts/task.ps1 repro-first` -- run pre-registered `arXiv:2406.00799` task-drift reproduction
 - `make eval` / `scripts/task.ps1 eval` -- run `Inspect AI` behavioural evaluation
-- `make probes` / `make sae` -- run probing and Gemma Scope 2 SAE analysis
+- `make probes` / `make sae` / `make graph` / `make intervene` / `make compare` -- run pipeline stages
 - `make evidence` / `scripts/task.ps1 evidence` -- validate C2/C8 contracts, build `evidence.json`, update `README.md`
 
 ## Rules
