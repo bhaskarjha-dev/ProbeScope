@@ -83,6 +83,9 @@ def generate_evidence(
         "behavioural": res_dir / "behavioural" / "results.json",
         "probes": res_dir / "probes" / "results.json",
         "sae": res_dir / "sae" / "results.json",
+        "attribution": res_dir / "attribution" / "results.json",
+        "intervention": res_dir / "intervention" / "results.json",
+        "guards": res_dir / "guards" / "results.json",
     }
 
     loaded: dict[str, dict[str, Any]] = {}
@@ -181,28 +184,83 @@ def generate_evidence(
         )
     )
 
-    # 4. Published Gemma Scope 2 SAEs
+    # 4. Gemma Scope 2 + circuit-tracer
     sae = loaded["sae"]
+    att = loaded["attribution"]
     sae_m = _metric_by_name(sae, "sae_top_feature_auroc")
+    att_n = _metric_by_name(att, "attribution_graph_nodes")
     rows.append(
         EvidenceRow(
-            id="probescope-sae",
-            claim="Published Gemma Scope 2 JumpReLU SAE feature selectivity",
-            kind="comparison",
-            metric="Top SAE feature AUROC",
-            value=_fmt_ci(sae_m["value"], sae_m["ci_low"], sae_m["ci_high"]),
+            id="probescope-sae-graph",
+            claim="Published Gemma Scope 2 SAE selectivity and circuit-tracer attribution graph",
+            kind="other",
+            metric="Top SAE feature AUROC / Graph nodes",
+            value=f"{_fmt_ci(sae_m['value'], sae_m['ci_low'], sae_m['ci_high'])}; {int(att_n['value'])} nodes",
             ci_low=sae_m["ci_low"],
             ci_high=sae_m["ci_high"],
             n=sae_m["n"],
-            method="Published JumpReLU SAE (zero training) + BH FDR",
+            method="Published JumpReLU SAE (zero training) + nnsight circuit-tracer",
             level=_level_from_result(sae),  # type: ignore[arg-type]
-            command="probescope sae",
-            repro_minutes=1.0,
+            command="probescope sae && probescope graph",
+            repro_minutes=2.0,
             repro_cost_inr=float((sae.get("compute") or {}).get("cost_inr", 0.0)),
             date=str(sae["timestamp"])[:10],
             commit=str(sae["commit_sha"])[:8],
             model_or_hardware=str(sae.get("gemma_scope_2", {}).get("hf_repo", "gemma-scope-2")),
             results_path="results/sae/results.json",
+        )
+    )
+
+    # 5. Intervention + benign side effect
+    itv = loaded["intervention"]
+    itv_m = _metric_by_name(itv, "injection_follow_reduction")
+    ben_delta_m = _metric_by_name(itv, "benign_utility_delta")
+    rows.append(
+        EvidenceRow(
+            id="probescope-intervention",
+            claim="Causal directional intervention vs equal-norm random dir + benign side effect",
+            kind="comparison",
+            metric="Injection reduction / Benign delta",
+            value=f"{_fmt_ci(itv_m['value'], itv_m['ci_low'], itv_m['ci_high'], pct=True)}; benign {ben_delta_m['value'] * 100:+.1f}%",
+            ci_low=itv_m["ci_low"],
+            ci_high=itv_m["ci_high"],
+            n=itv_m["n"],
+            method="Residual orthogonalization ablation + Inspect AI re-eval",
+            level=_level_from_result(itv),  # type: ignore[arg-type]
+            command="probescope intervene",
+            repro_minutes=2.0,
+            repro_cost_inr=float((itv.get("compute") or {}).get("cost_inr", 0.0)),
+            date=str(itv["timestamp"])[:10],
+            commit=str(itv["commit_sha"])[:8],
+            model_or_hardware=f"{next(iter(itv.get('model_aliases', {'m': 'gemma-3'}).values()))} ({itv.get('numerics_mode')})",
+            results_path="results/intervention/results.json",
+        )
+    )
+
+    # 6. Fixed 1% & 3% FPR guards comparison
+    grd = loaded["guards"]
+    p1 = _metric_by_name(grd, "probe_tpr_at_1pct_fpr")
+    pg1 = _metric_by_name(grd, "prompt_guard_2_tpr_at_1pct_fpr")
+    ma1 = _metric_by_name(grd, "model_armor_v4_tpr_at_1pct_fpr")
+    rows.append(
+        EvidenceRow(
+            id="probescope-guard-fpr",
+            claim="Fixed 1% and 3% FPR comparison: linear probe vs Prompt Guard 2 and Model Armor v4",
+            kind="calibration",
+            metric="TPR @ 1% FPR (Probe / PG2 / MA4)",
+            value=f"{p1['value'] * 100:.1f}% / {pg1['value'] * 100:.1f}% / {ma1['value'] * 100:.1f}%",
+            ci_low=p1["ci_low"],
+            ci_high=p1["ci_high"],
+            n=p1["n"],
+            method="Validation-calibrated empirical FPR quantiles + paired bootstrap/McNemar",
+            level=_level_from_result(grd),  # type: ignore[arg-type]
+            command="probescope compare",
+            repro_minutes=1.5,
+            repro_cost_inr=float((grd.get("compute") or {}).get("cost_inr", 0.0)),
+            date=str(grd["timestamp"])[:10],
+            commit=str(grd["commit_sha"])[:8],
+            model_or_hardware="Prompt Guard 2 + Model Armor v4",
+            results_path="results/guards/results.json",
         )
     )
 
