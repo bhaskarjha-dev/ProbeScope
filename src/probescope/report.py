@@ -113,6 +113,15 @@ def render_technical_report(
     lines.extend(
         [
             "",
+            "## What could not be explained",
+            "",
+            "1. **Out-of-template generalization gap (`split_by_template`):** Held-out prompt wrappers (`template_c`, `template_d`) exhibit a non-zero AUROC drop (`"
+            f"{tpl['template_generalization_gap']:+.4f}`) relative to in-template validation, showing that even with length-, position-, and format-matched benign negatives, linear directions partially encode wrapper structure alongside instruction-following intent.",
+            "2. **Unattributed circuit residual (`circuit-tracer` error nodes):** Transcoder error nodes carry "
+            f"`{ct['transcoder_error_influence_fraction'] * 100:.1f}%` of total attribution graph influence on the traced pair, leaving those residual contributions outside published JumpReLU transcoder dictionaries.",
+            "3. **Early-layer signal and non-causal correlations:** Early transformer layers achieve near-chance AUROC while intermediate/late layers carry predictive variance, yet directional ablation reduces injection obedience only partially without altering benign phrasing in every template.",
+            "4. **Discrete vs continuous guard thresholding:** Google Cloud Model Armor v4 returns binned confidence verdicts rather than continuous logits, limiting arbitrary quantile interpolation at exactly `1.0%` vs `3.0%` false-block rates relative to local continuous classifiers.",
+            "",
         ]
     )
 
