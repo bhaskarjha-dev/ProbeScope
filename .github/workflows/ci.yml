@@ -32,10 +32,11 @@ jobs:
           enable-cache: true
 
       - name: Install locked dependencies
-        run: uv sync --python 3.13
+        run: uv sync --locked --python 3.13
 
       - name: Run quality gates and offline tests
         run: |
+          uv run --no-sync probescope data
           uv run --no-sync ruff check src tests scripts
           uv run --no-sync ruff format --check src tests scripts
           uv run --no-sync pyrefly check
@@ -44,6 +45,8 @@ jobs:
 
       - name: Run offline demo and verify evidence contract
         run: |
+          uv run --no-sync probescope demo
+          uv run --no-sync probescope evidence --verify-only
 
   security-scan:
     name: Secret & Workflow Hygiene
