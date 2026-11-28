@@ -1,5 +1,5 @@
 schema_version: "1.0.0"
-price_table_date: "2026-04-06"
+price_table_date: "2026-11-29"
 usd_to_inr: 84.50
 source_note: "Public list prices and free-tier GPU/API baselines"
 
