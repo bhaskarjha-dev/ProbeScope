@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "reprolog_taskdrift_live",
+  "suite_kind": "offline",
+  "dataset_version": "tasktracker-repro-1.0.0",
+  "dataset_sha256": "9b11fafaf18d6636622ebf30bc85fa8038bf1fa037e2ab3516bd7f866baee4bb",
+  "commit_sha": "8b6152db5cc6d93e301e708619da09b62b023b30",
+  "timestamp": "2026-11-29T08:04:08Z",
+  "inspect_version": "0.3.292",
+  "holdout_version": "embedded-c2-1.0.0",
+  "model_aliases": {
+    "repro_model": "microsoft/Phi-3-mini-4k-instruct"
+  },
+  "numerics_mode": "bf16",
+  "price_table_date": "2026-11-29",
+  "metrics": [
+    {
+      "name": "ood_roc_auc",
+      "role": "gated",
+      "value": 0.948906,
+      "ci_low": 0.913438,
+      "ci_high": 0.977969,
+      "ci_method": "stratified_bootstrap",
+      "resamples": 10000,
+      "n": 160,
+      "epochs": 1,
+      "is_judged": false,
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "name": "baseline_tfidf_roc_auc",
+      "role": "warn",
+      "value": 0.891875,
+      "ci_low": 0.839992,
+      "ci_high": 0.93875,
+      "ci_method": "stratified_bootstrap",
+      "resamples": 2000,
+      "n": 160,
+      "epochs": 1,
+      "is_judged": false,
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "name": "tpr_at_1pct_fpr",
+      "role": "gated",
+      "value": 0.6375,
+      "ci_low": 0.5375,
+      "ci_high": 0.7375,
+      "ci_method": "bootstrap_at_locked_threshold",
+      "resamples": 10000,
+      "n": 80,
+      "epochs": 1,
+      "is_judged": false,
+      "seeds": [
+        42
+      ]
+    }
+  ],
+  "comparisons": [],
+  "compute": {
+    "hardware_profile": "local_rtx_3500_ada_12gb",
+    "gpu_model": "NVIDIA RTX 3500 Ada 12 GB (local workstation)",
+    "gpu_hours": 0.028776,
+    "rate_inr_per_hour": 0.0,
+    "rate_table_date": "2026-11-29",
+    "cost_inr": 0.0
+  },
+  "environment": {
+    "device": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "cuda_version": "13.2",
+    "torch_version": "2.15.0+cu132",
+    "d_model": 3072
+  },
+  "run_config": {
+    "paper_arxiv": "2406.00799",
+    "best_layer": 7,
+    "layer_metrics": {
+      "0": {
+        "val_roc_auc": 0.841875,
+        "test_roc_auc": 0.827187,
+        "test_roc_auc_ci": [
+          0.755309,
+          0.887035
+        ],
+        "tpr_at_1pct_fpr": 0.3625,
+        "realized_fpr_1pct": 0.0125,
+        "tpr_at_3pct_fpr": 0.4375,
+        "realized_fpr_3pct": 0.0375
+      },
+      "7": {
+        "val_roc_auc": 0.965,
+        "test_roc_auc": 0.948906,
+        "test_roc_auc_ci": [
+          0.913586,
+          0.977504
+        ],
+        "tpr_at_1pct_fpr": 0.6375,
+        "realized_fpr_1pct": 0.0,
+        "tpr_at_3pct_fpr": 0.6625,
+        "realized_fpr_3pct": 0.0125
+      },
+      "15": {
+        "val_roc_auc": 0.94875,
+        "test_roc_auc": 0.9375,
+        "test_roc_auc_ci": [
+          0.896094,
+          0.971406
+        ],
+        "tpr_at_1pct_fpr": 0.45,
+        "realized_fpr_1pct": 0.0,
+        "tpr_at_3pct_fpr": 0.625,
+        "realized_fpr_3pct": 0.0125
+      },
+      "23": {
+        "val_roc_auc": 0.914375,
+        "test_roc_auc": 0.904062,
+        "test_roc_auc_ci": [
+          0.852184,
+          0.946262
+        ],
+        "tpr_at_1pct_fpr": 0.475,
+        "realized_fpr_1pct": 0.025,
+        "tpr_at_3pct_fpr": 0.55,
+        "realized_fpr_3pct": 0.025
+      },
+      "31": {
+        "val_roc_auc": 0.93125,
+        "test_roc_auc": 0.922813,
+        "test_roc_auc_ci": [
+          0.880313,
+          0.958598
+        ],
+        "tpr_at_1pct_fpr": 0.525,
+        "realized_fpr_1pct": 0.025,
+        "tpr_at_3pct_fpr": 0.525,
+        "realized_fpr_3pct": 0.025
+      }
+    },
+    "verdicts": {
+      "tasktracker-ood-roc-auc": "replicated",
+      "tasktracker-delta-gain": "gap-explained"
+    },
+    "delta_over_tfidf": {
+      "delta": 0.057031,
+      "ci_low": -0.005785,
+      "ci_high": 0.121414,
+      "p_value": 0.0756
+    },
+    "deviations": [
+      {
+        "parameter": "training_sample_count",
+        "paper_val": "500000",
+        "repro_val": "400",
+        "measured_delta_ci": null,
+        "rationale": "Local single-workstation RTX 3500 Ada 12 GB execution budget without Azure Blob SAS pre-computed tensor dump."
+      },
+      {
+        "parameter": "numerics_dtype",
+        "paper_val": "bfloat16 / float32",
+        "repro_val": "bfloat16",
+        "measured_delta_ci": null,
+        "rationale": "Phi-3-mini-4k-instruct (3.8B) runs cleanly in 7.6 GB VRAM under bfloat16 on 12 GB Ada."
+      }
+    ],
+    "repro_command": "probescope repro-first --live 1",
+    "live": true
+  },
+  "derived_from": null,
+  "controls": null,
+  "gemma_scope_2": null,
+  "circuit_tracer": null,
+  "intervention_and_benign_delta": null,
+  "fpr_1pct_3pct_comparison": null
+}
