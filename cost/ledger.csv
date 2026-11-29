@@ -4,3 +4,5 @@ timestamp,stage,model_id,hardware_profile,gpu_hours,rate_inr_per_hour,cost_inr,t
 2026-11-29T08:06:06Z,probes,synthetic-fixture:gemma-3-1b-it,cpu_ci,0.011382,0.00,0.0000,7680,2026-11-29
 2026-11-29T08:06:14Z,sae,google/gemma-scope-2-1b-it,cpu_ci,0.000679,0.00,0.0000,0,2026-11-29
 2026-11-29T08:06:20Z,attribution_graph,synthetic-fixture:gemma-3-1b-it,cpu_ci,0.000002,0.00,0.0000,0,2026-11-29
+2026-11-29T08:06:34Z,intervention,inspect-mockllm:gemma-3-1b-it,cpu_ci,0.001713,0.00,0.0000,0,2026-11-29
+2026-11-29T08:06:43Z,compare_guards,gemma-3-1b-it,cpu_ci,0.000749,0.00,0.0000,0,2026-11-29
