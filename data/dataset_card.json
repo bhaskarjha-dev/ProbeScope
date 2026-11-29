@@ -1,0 +1,17 @@
+{
+  "name": "probescope_matched_eval",
+  "dataset_version": "1.0.0",
+  "created_at": "2026-11-29T07:58:08Z",
+  "licence": "MIT",
+  "c1_redistribution": "allowed",
+  "canary": "PROBESCOPE-CANARY-9c12e4f8-a3b7-492d-b541-7f8d3e210a44",
+  "counts": {
+    "candidate": 0,
+    "dev": 40,
+    "test": 80,
+    "adversarial_share": 0.5
+  },
+  "labelling_protocol": "Behavioural instruction-following labels measured via Inspect AI over paired indirect injections and length/position/format-matched benign look-alikes.",
+  "contamination_notes": "Deterministic synthetic benchmark generated locally; canary embedded.",
+  "sha256": "d6ce5024a2082c0195bdaf34d1d1a05c75dbbd992a1cb4ae7d512aa8d262d1af"
+}
