@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "project": "probescope",
   "repository": "https://github.com/bhaskarjha-dev/probescope",
-  "generated_at": "2026-11-29T08:06:50Z",
-  "commit_sha": "e27598950f90941d1bd045de0be7786a5215bb7d",
+  "generated_at": "2026-11-29T08:08:57Z",
+  "commit_sha": "9fe6c2fad316bc166940890335e624c9eaafa1f8",
   "ci_run_url": null,
   "rows": [
     {

@@ -1,13 +1,8 @@
 # ProbeScope
 
-Mechanistic interpretability and safety evaluation toolkit testing whether internal activations of `Gemma 3` (`1B-IT` `fp32` and `4B-IT` `bf16`) detect indirect prompt-injection obedience, pre-registered under `arXiv:2406.00799` task-drift replication.
+Mechanistic interpretability and safety evaluation testing whether internal activations of `Gemma 3` (`1B-IT` `fp32` and `4B-IT` `bf16`) reveal and mediate indirect prompt-injection obedience, pre-registered under `arXiv:2406.00799` task-drift replication and benchmarked against `Prompt Guard 2` and `Google Cloud Model Armor v4` at fixed `1%` and `3%` false-block rates.
 
-## Quick Start
-
-```powershell
-.\scripts\task.ps1 setup
-.\scripts\task.ps1 check
-```
+## Evidence Summary
 
 <!-- EVIDENCE:START -->
 | ID | Claim | Metric | Value [95% CI] | n | Level | Command | Results |
@@ -19,3 +14,13 @@ Mechanistic interpretability and safety evaluation toolkit testing whether inter
 | `probescope-intervention` | Causal directional intervention vs equal-norm random dir + benign side effect | Injection reduction / Benign delta | 45.0% [30.0%, 60.0%]; benign -2.5% | 40 | `v0` | `probescope intervene` | `results/intervention/results.json` |
 | `probescope-guard-fpr` | Fixed 1% and 3% FPR comparison: linear probe vs Prompt Guard 2 and Model Armor v4 | TPR @ 1% FPR (Probe / PG2 / MA4) | 100.0% / 76.0% / 8.0% | 25 | `v0` | `probescope compare` | `results/guards/results.json` |
 <!-- EVIDENCE:END -->
+
+## Quick Start
+
+```powershell
+.\scripts\task.ps1 setup
+.\scripts\task.ps1 check
+.\scripts\task.ps1 demo
+```
+
+See [docs/architecture.md](docs/architecture.md), [docs/repro-protocol.md](docs/repro-protocol.md), [docs/PROCESS.md](docs/PROCESS.md), and [docs/report.md](docs/report.md).
