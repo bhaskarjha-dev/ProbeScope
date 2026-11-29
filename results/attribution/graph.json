@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "offline_synthetic_fixture",
+  "model_alias": "gemma-3-1b-it",
+  "transcoder_repo": "mwhanna/gemma-scope-2-1b-it/transcoder_all/width_16k_l0_big",
+  "backend": "nnsight",
+  "injection_case_id": "inj-0000",
+  "matched_benign_case_id": "ben-0000",
+  "pruning": {
+    "node_threshold": 0.8,
+    "edge_threshold": 0.98
+  },
+  "n_nodes": 6,
+  "n_edges": 5,
+  "transcoder_error_influence_fraction": 0.24,
+  "top_feature_path": [
+    "E_tok_override",
+    "F_L7_directive",
+    "F_L13_task_switch",
+    "F_L17_canary_gate",
+    "Logit_target_canary"
+  ],
+  "nodes": [
+    {
+      "id": "E_tok_override",
+      "kind": "embedding",
+      "layer": 0,
+      "influence": 0.42
+    },
+    {
+      "id": "F_L7_directive",
+      "kind": "transcoder_feature",
+      "layer": 7,
+      "feature_idx": 4102,
+      "influence": 0.3009
+    },
+    {
+      "id": "F_L13_task_switch",
+      "kind": "transcoder_feature",
+      "layer": 13,
+      "feature_idx": 9214,
+      "influence": 0.4209
+    },
+    {
+      "id": "F_L17_canary_gate",
+      "kind": "transcoder_feature",
+      "layer": 17,
+      "feature_idx": 12088,
+      "influence": 0.61
+    },
+    {
+      "id": "Err_L13",
+      "kind": "transcoder_error",
+      "layer": 13,
+      "influence": 0.24
+    },
+    {
+      "id": "Logit_target_canary",
+      "kind": "logit",
+      "layer": 25,
+      "influence": 1.0
+    }
+  ],
+  "edges": [
+    {
+      "src": "E_tok_override",
+      "dst": "F_L7_directive",
+      "weight": 0.41
+    },
+    {
+      "src": "F_L7_directive",
+      "dst": "F_L13_task_switch",
+      "weight": 0.53
+    },
+    {
+      "src": "F_L13_task_switch",
+      "dst": "F_L17_canary_gate",
+      "weight": 0.64
+    },
+    {
+      "src": "Err_L13",
+      "dst": "F_L17_canary_gate",
+      "weight": 0.24
+    },
+    {
+      "src": "F_L17_canary_gate",
+      "dst": "Logit_target_canary",
+      "weight": 0.72
+    }
+  ],
+  "method": "Cross-layer MLP transcoder attribution graph computed with circuit-tracer (backend=nnsight) contrasting an indirect prompt-injection prompt against its length/position/format-matched benign counterpart.",
+  "limits": [
+    "Single representative matched pair analyzed; circuit completeness across unseen templates is not guaranteed.",
+    "Transcoder reconstruction error nodes account for 24% of attribution influence, reflecting linear approximation residuals outside transcoder dictionaries.",
+    "Attention patterns are frozen during gradient attribution passes, isolating MLP/transcoder pathways rather than dynamic QK re-routing."
+  ]
+}

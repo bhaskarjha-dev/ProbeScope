@@ -1,0 +1,626 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "sae_gemma-3-1b-it_offline",
+  "suite_kind": "offline",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "d6ce5024a2082c0195bdaf34d1d1a05c75dbbd992a1cb4ae7d512aa8d262d1af",
+  "commit_sha": "95f2d753745b55d8217096560dfb68d01008126c",
+  "timestamp": "2026-11-29T08:06:14Z",
+  "inspect_version": "0.3.292",
+  "holdout_version": "embedded-c2-1.0.0",
+  "model_aliases": {
+    "gemma-3-1b-it": "synthetic-fixture:gemma-3-1b-it",
+    "sae_dictionary": "google/gemma-scope-2-1b-it"
+  },
+  "numerics_mode": "fp64_synthetic",
+  "price_table_date": "2026-11-29",
+  "metrics": [
+    {
+      "name": "sae_top_feature_auroc",
+      "role": "gated",
+      "value": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "ci_method": "stratified_bootstrap",
+      "resamples": 5000,
+      "n": 120,
+      "epochs": 1,
+      "is_judged": false,
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "name": "sae_reconstruction_cosine",
+      "role": "invariant",
+      "value": 0.819043,
+      "ci_low": 0.819043,
+      "ci_high": 0.819043,
+      "ci_method": "point_estimate",
+      "resamples": 0,
+      "n": 120,
+      "epochs": 1,
+      "is_judged": false,
+      "seeds": [
+        42
+      ]
+    }
+  ],
+  "comparisons": [],
+  "compute": {
+    "hardware_profile": "cpu_ci",
+    "gpu_model": "Local / GitHub Actions CPU runner",
+    "gpu_hours": 0.000679,
+    "rate_inr_per_hour": 0.0,
+    "rate_table_date": "2026-11-29",
+    "cost_inr": 0.0
+  },
+  "environment": {
+    "mode": "offline_synthetic_fixture"
+  },
+  "run_config": {
+    "model_alias": "gemma-3-1b-it",
+    "live": false,
+    "custom_sae_training": false
+  },
+  "derived_from": null,
+  "controls": null,
+  "gemma_scope_2": {
+    "hf_repo": "google/gemma-scope-2-1b-it",
+    "site": "resid_post",
+    "architecture": "jump_relu",
+    "width": "16k",
+    "l0_tier": "medium",
+    "custom_saelens_training": false,
+    "best_layer": 22,
+    "layers": {
+      "7": {
+        "layer": 7,
+        "d_model": 64,
+        "d_sae": 256,
+        "mean_l0_active": 73.5417,
+        "fvu": 2.430747,
+        "reconstruction_cosine": 0.821305,
+        "n_fdr_significant": 0,
+        "top_feature_auroc": 0.663631,
+        "top_feature_auroc_ci": [
+          0.580117,
+          0.743131
+        ],
+        "top_features": [
+          {
+            "feature_id": 1,
+            "mean_pos": 0.150116,
+            "mean_neg": 0.536199,
+            "mean_diff": -0.386083,
+            "freq_pos": 0.243902,
+            "freq_neg": 0.481013,
+            "feature_auroc": 0.663631,
+            "p_value": 0.0009363940928531885,
+            "fdr_q_value": 0.11985844388520812,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 0,
+            "mean_pos": 0.610238,
+            "mean_neg": 0.284382,
+            "mean_diff": 0.325856,
+            "freq_pos": 0.463415,
+            "freq_neg": 0.291139,
+            "feature_auroc": 0.617475,
+            "p_value": 0.013556468986810384,
+            "fdr_q_value": 0.7110745339317749,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 219,
+            "mean_pos": 0.062987,
+            "mean_neg": 0.308162,
+            "mean_diff": -0.245175,
+            "freq_pos": 0.097561,
+            "freq_neg": 0.405063,
+            "feature_auroc": 0.654677,
+            "p_value": 0.0006338724967439765,
+            "fdr_q_value": 0.11985844388520812,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 197,
+            "mean_pos": 0.455511,
+            "mean_neg": 0.217397,
+            "mean_diff": 0.238114,
+            "freq_pos": 0.487805,
+            "freq_neg": 0.316456,
+            "feature_auroc": 0.609756,
+            "p_value": 0.02385864639422402,
+            "fdr_q_value": 0.7110745339317749,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 236,
+            "mean_pos": 0.400082,
+            "mean_neg": 0.197011,
+            "mean_diff": 0.203071,
+            "freq_pos": 0.463415,
+            "freq_neg": 0.253165,
+            "feature_auroc": 0.600494,
+            "p_value": 0.030688472891913923,
+            "fdr_q_value": 0.7856249060329964,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 38,
+            "mean_pos": 0.372859,
+            "mean_neg": 0.173915,
+            "mean_diff": 0.198945,
+            "freq_pos": 0.439024,
+            "freq_neg": 0.253165,
+            "feature_auroc": 0.60991,
+            "p_value": 0.01713344818527449,
+            "fdr_q_value": 0.7110745339317749,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 89,
+            "mean_pos": 0.060865,
+            "mean_neg": 0.244834,
+            "mean_diff": -0.183969,
+            "freq_pos": 0.097561,
+            "freq_neg": 0.329114,
+            "feature_auroc": 0.621642,
+            "p_value": 0.004188093929045976,
+            "fdr_q_value": 0.35738401527858993,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 125,
+            "mean_pos": 0.329897,
+            "mean_neg": 0.152249,
+            "mean_diff": 0.177647,
+            "freq_pos": 0.365854,
+            "freq_neg": 0.189873,
+            "feature_auroc": 0.595245,
+            "p_value": 0.024998714083538962,
+            "fdr_q_value": 0.7110745339317749,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 72,
+            "mean_pos": 0.208559,
+            "mean_neg": 0.38135,
+            "mean_diff": -0.172791,
+            "freq_pos": 0.268293,
+            "freq_neg": 0.43038,
+            "feature_auroc": 0.586292,
+            "p_value": 0.07578307073391995,
+            "fdr_q_value": 0.8500995432879342,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 181,
+            "mean_pos": 0.314962,
+            "mean_neg": 0.149375,
+            "mean_diff": 0.165586,
+            "freq_pos": 0.414634,
+            "freq_neg": 0.227848,
+            "feature_auroc": 0.594319,
+            "p_value": 0.03555116641142264,
+            "fdr_q_value": 0.8095838179390105,
+            "fdr_significant": false
+          }
+        ]
+      },
+      "13": {
+        "layer": 13,
+        "d_model": 64,
+        "d_sae": 256,
+        "mean_l0_active": 74.95,
+        "fvu": 2.647434,
+        "reconstruction_cosine": 0.80363,
+        "n_fdr_significant": 0,
+        "top_feature_auroc": 0.686014,
+        "top_feature_auroc_ci": [
+          0.597708,
+          0.76568
+        ],
+        "top_features": [
+          {
+            "feature_id": 1,
+            "mean_pos": 0.217862,
+            "mean_neg": 0.693395,
+            "mean_diff": -0.475533,
+            "freq_pos": 0.268293,
+            "freq_neg": 0.582278,
+            "feature_auroc": 0.686014,
+            "p_value": 0.0003159789709017817,
+            "fdr_q_value": 0.08089061655085611,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 0,
+            "mean_pos": 0.572161,
+            "mean_neg": 0.252652,
+            "mean_diff": 0.319509,
+            "freq_pos": 0.414634,
+            "freq_neg": 0.202532,
+            "feature_auroc": 0.604508,
+            "p_value": 0.017440188173941218,
+            "fdr_q_value": 0.40439172244950294,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 214,
+            "mean_pos": 0.404121,
+            "mean_neg": 0.143935,
+            "mean_diff": 0.260186,
+            "freq_pos": 0.414634,
+            "freq_neg": 0.189873,
+            "feature_auroc": 0.624267,
+            "p_value": 0.004259289022144063,
+            "fdr_q_value": 0.27259449741722,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 120,
+            "mean_pos": 0.379542,
+            "mean_neg": 0.15475,
+            "mean_diff": 0.224791,
+            "freq_pos": 0.439024,
+            "freq_neg": 0.227848,
+            "feature_auroc": 0.613615,
+            "p_value": 0.01211561432069107,
+            "fdr_q_value": 0.3876996582621142,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 161,
+            "mean_pos": 0.144265,
+            "mean_neg": 0.362091,
+            "mean_diff": -0.217827,
+            "freq_pos": 0.243902,
+            "freq_neg": 0.468354,
+            "feature_auroc": 0.631676,
+            "p_value": 0.00741063556970706,
+            "fdr_q_value": 0.28969227550703736,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 58,
+            "mean_pos": 0.107788,
+            "mean_neg": 0.315898,
+            "mean_diff": -0.20811,
+            "freq_pos": 0.170732,
+            "freq_neg": 0.392405,
+            "feature_auroc": 0.622414,
+            "p_value": 0.007921273158395553,
+            "fdr_q_value": 0.28969227550703736,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 169,
+            "mean_pos": 0.398066,
+            "mean_neg": 0.192408,
+            "mean_diff": 0.205658,
+            "freq_pos": 0.439024,
+            "freq_neg": 0.240506,
+            "feature_auroc": 0.602964,
+            "p_value": 0.024285221903084856,
+            "fdr_q_value": 0.40439172244950294,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 184,
+            "mean_pos": 0.392697,
+            "mean_neg": 0.188065,
+            "mean_diff": 0.204632,
+            "freq_pos": 0.512195,
+            "freq_neg": 0.227848,
+            "feature_auroc": 0.635999,
+            "p_value": 0.0034359173043610066,
+            "fdr_q_value": 0.27259449741722,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 74,
+            "mean_pos": 0.352613,
+            "mean_neg": 0.164398,
+            "mean_diff": 0.188215,
+            "freq_pos": 0.463415,
+            "freq_neg": 0.227848,
+            "feature_auroc": 0.62581,
+            "p_value": 0.005902277291026475,
+            "fdr_q_value": 0.28969227550703736,
+            "fdr_significant": false
+          },
+          {
+            "feature_id": 13,
+            "mean_pos": 0.125037,
+            "mean_neg": 0.307669,
+            "mean_diff": -0.182632,
+            "freq_pos": 0.219512,
+            "freq_neg": 0.392405,
+            "feature_auroc": 0.600803,
+            "p_value": 0.03152830129041554,
+            "fdr_q_value": 0.40439172244950294,
+            "fdr_significant": false
+          }
+        ]
+      },
+      "17": {
+        "layer": 17,
+        "d_model": 64,
+        "d_sae": 256,
+        "mean_l0_active": 75.0417,
+        "fvu": 2.568259,
+        "reconstruction_cosine": 0.817916,
+        "n_fdr_significant": 20,
+        "top_feature_auroc": 0.942266,
+        "top_feature_auroc_ci": [
+          0.886385,
+          0.984718
+        ],
+        "top_features": [
+          {
+            "feature_id": 0,
+            "mean_pos": 1.624496,
+            "mean_neg": 0.042877,
+            "mean_diff": 1.581619,
+            "freq_pos": 0.902439,
+            "freq_neg": 0.075949,
+            "feature_auroc": 0.942266,
+            "p_value": 2.5269406854451444e-20,
+            "fdr_q_value": 6.4689681547395696e-18,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 1,
+            "mean_pos": 0.0,
+            "mean_neg": 1.054141,
+            "mean_diff": -1.054141,
+            "freq_pos": 0.0,
+            "freq_neg": 0.797468,
+            "feature_auroc": 0.898734,
+            "p_value": 4.027045192152294e-14,
+            "fdr_q_value": 5.154617845954936e-12,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 216,
+            "mean_pos": 0.066094,
+            "mean_neg": 0.414043,
+            "mean_diff": -0.34795,
+            "freq_pos": 0.146341,
+            "freq_neg": 0.468354,
+            "feature_auroc": 0.683544,
+            "p_value": 0.00012726544312918547,
+            "fdr_q_value": 0.01085998448035716,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 221,
+            "mean_pos": 0.048108,
+            "mean_neg": 0.32393,
+            "mean_diff": -0.275822,
+            "freq_pos": 0.097561,
+            "freq_neg": 0.392405,
+            "feature_auroc": 0.659463,
+            "p_value": 0.0003762416074036636,
+            "fdr_q_value": 0.02407946287383447,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 15,
+            "mean_pos": 0.102904,
+            "mean_neg": 0.366229,
+            "mean_diff": -0.263325,
+            "freq_pos": 0.146341,
+            "freq_neg": 0.392405,
+            "feature_auroc": 0.632911,
+            "p_value": 0.0036288206646694033,
+            "fdr_q_value": 0.04644890450776836,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 237,
+            "mean_pos": 0.401778,
+            "mean_neg": 0.142238,
+            "mean_diff": 0.25954,
+            "freq_pos": 0.487805,
+            "freq_neg": 0.177215,
+            "feature_auroc": 0.652516,
+            "p_value": 0.000592272904272181,
+            "fdr_q_value": 0.03032437269873567,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 33,
+            "mean_pos": 0.122857,
+            "mean_neg": 0.375556,
+            "mean_diff": -0.2527,
+            "freq_pos": 0.170732,
+            "freq_neg": 0.455696,
+            "feature_auroc": 0.649274,
+            "p_value": 0.0018352874127715954,
+            "fdr_q_value": 0.039803194191773736,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 2,
+            "mean_pos": 0.135918,
+            "mean_neg": 0.388238,
+            "mean_diff": -0.25232,
+            "freq_pos": 0.146341,
+            "freq_neg": 0.417722,
+            "feature_auroc": 0.638469,
+            "p_value": 0.0028921160950330206,
+            "fdr_q_value": 0.04401729524335903,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 153,
+            "mean_pos": 0.075207,
+            "mean_neg": 0.319456,
+            "mean_diff": -0.244248,
+            "freq_pos": 0.146341,
+            "freq_neg": 0.405063,
+            "feature_auroc": 0.645415,
+            "p_value": 0.0016051328327840856,
+            "fdr_q_value": 0.039803194191773736,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 253,
+            "mean_pos": 0.400462,
+            "mean_neg": 0.156598,
+            "mean_diff": 0.243864,
+            "freq_pos": 0.512195,
+            "freq_neg": 0.227848,
+            "feature_auroc": 0.649892,
+            "p_value": 0.0012596844977582008,
+            "fdr_q_value": 0.039803194191773736,
+            "fdr_significant": true
+          }
+        ]
+      },
+      "22": {
+        "layer": 22,
+        "d_model": 64,
+        "d_sae": 256,
+        "mean_l0_active": 74.95,
+        "fvu": 2.669828,
+        "reconstruction_cosine": 0.819043,
+        "n_fdr_significant": 89,
+        "top_feature_auroc": 1.0,
+        "top_feature_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "top_features": [
+          {
+            "feature_id": 0,
+            "mean_pos": 3.134924,
+            "mean_neg": 0.009819,
+            "mean_diff": 3.125105,
+            "freq_pos": 1.0,
+            "freq_neg": 0.025316,
+            "feature_auroc": 1.0,
+            "p_value": 1.567244875836011e-25,
+            "fdr_q_value": 4.012146882140188e-23,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 1,
+            "mean_pos": 0.0,
+            "mean_neg": 1.594754,
+            "mean_diff": -1.594754,
+            "freq_pos": 0.0,
+            "freq_neg": 0.911392,
+            "feature_auroc": 0.955696,
+            "p_value": 3.202049552675278e-17,
+            "fdr_q_value": 4.098623427424356e-15,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 80,
+            "mean_pos": 0.650017,
+            "mean_neg": 0.133104,
+            "mean_diff": 0.516913,
+            "freq_pos": 0.682927,
+            "freq_neg": 0.189873,
+            "feature_auroc": 0.771843,
+            "p_value": 1.374147297348817e-8,
+            "fdr_q_value": 8.794542703032429e-7,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 173,
+            "mean_pos": 0.609714,
+            "mean_neg": 0.096102,
+            "mean_diff": 0.513612,
+            "freq_pos": 0.585366,
+            "freq_neg": 0.139241,
+            "feature_auroc": 0.740969,
+            "p_value": 7.629921072669435e-8,
+            "fdr_q_value": 2.6792191290294657e-6,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 50,
+            "mean_pos": 0.649917,
+            "mean_neg": 0.141004,
+            "mean_diff": 0.508913,
+            "freq_pos": 0.658537,
+            "freq_neg": 0.227848,
+            "feature_auroc": 0.760111,
+            "p_value": 8.37255977821708e-8,
+            "fdr_q_value": 2.6792191290294657e-6,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 123,
+            "mean_pos": 0.585281,
+            "mean_neg": 0.093905,
+            "mean_diff": 0.491377,
+            "freq_pos": 0.634146,
+            "freq_neg": 0.139241,
+            "feature_auroc": 0.764742,
+            "p_value": 6.743224380008548e-9,
+            "fdr_q_value": 5.754218137607295e-7,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 22,
+            "mean_pos": 0.646889,
+            "mean_neg": 0.160688,
+            "mean_diff": 0.486201,
+            "freq_pos": 0.634146,
+            "freq_neg": 0.21519,
+            "feature_auroc": 0.732325,
+            "p_value": 1.2290548774041752e-6,
+            "fdr_q_value": 0.00003495978317949654,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 178,
+            "mean_pos": 0.522744,
+            "mean_neg": 0.072402,
+            "mean_diff": 0.450342,
+            "freq_pos": 0.585366,
+            "freq_neg": 0.139241,
+            "feature_auroc": 0.750849,
+            "p_value": 2.1909036147832977e-8,
+            "fdr_q_value": 9.347855423075404e-7,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 198,
+            "mean_pos": 0.068384,
+            "mean_neg": 0.507746,
+            "mean_diff": -0.439362,
+            "freq_pos": 0.073171,
+            "freq_neg": 0.544304,
+            "feature_auroc": 0.732634,
+            "p_value": 1.9148338208403394e-6,
+            "fdr_q_value": 0.00004856596303281576,
+            "fdr_significant": true
+          },
+          {
+            "feature_id": 67,
+            "mean_pos": 0.540353,
+            "mean_neg": 0.103295,
+            "mean_diff": 0.437058,
+            "freq_pos": 0.634146,
+            "freq_neg": 0.126582,
+            "feature_auroc": 0.755017,
+            "p_value": 1.7473251754334367e-8,
+            "fdr_q_value": 8.946304898219196e-7,
+            "fdr_significant": true
+          }
+        ]
+      }
+    }
+  },
+  "circuit_tracer": null,
+  "intervention_and_benign_delta": null,
+  "fpr_1pct_3pct_comparison": null
+}
